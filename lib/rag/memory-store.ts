@@ -25,7 +25,7 @@ declare global {
 }
 
 const docsMap: Map<string, Document> = global.__documind_docs || new Map();
-const chunksMap: Map<string, StoredChunk> = global.__documind_chunks || new Map;
+const chunksMap: Map<string, StoredChunk> = global.__documind_chunks || new Map();
 
 global.__documind_docs = docsMap;
 global.__documind_chunks = chunksMap;
