@@ -19,7 +19,7 @@ async function storeInSupabase(documentId: string, filename: string, fileSize: n
   }
 
   try {
-    const { error: docError } = await fetch(`${supabaseUrl}/rest/v1/documents`, {
+    const docRes = await fetch(`${supabaseUrl}/rest/v1/documents`, {
       method: 'POST',
       headers: {
         'apikey': supabaseKey,
@@ -36,7 +36,10 @@ async function storeInSupabase(documentId: string, filename: string, fileSize: n
       }),
     });
 
-    if (docError) throw docError;
+    if (!docRes.ok) {
+      const errText = await docRes.text();
+      throw new Error(`Supabase docs API error ${docRes.status}: ${errText}`);
+    }
 
     const chunkRows = chunks.map((c) => ({
       document_id: documentId,
@@ -46,7 +49,7 @@ async function storeInSupabase(documentId: string, filename: string, fileSize: n
       metadata: {},
     }));
 
-    const { error: chunkError } = await fetch(`${supabaseUrl}/rest/v1/document_chunks`, {
+    const chunkRes = await fetch(`${supabaseUrl}/rest/v1/document_chunks`, {
       method: 'POST',
       headers: {
         'apikey': supabaseKey,
@@ -56,7 +59,10 @@ async function storeInSupabase(documentId: string, filename: string, fileSize: n
       body: JSON.stringify(chunkRows),
     });
 
-    if (chunkError) throw chunkError;
+    if (!chunkRes.ok) {
+      const errText = await chunkRes.text();
+      throw new Error(`Supabase chunks API error ${chunkRes.status}: ${errText}`);
+    }
 
     console.info('Document stored in Supabase successfully');
   } catch (err) {
