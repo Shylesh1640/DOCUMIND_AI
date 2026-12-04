@@ -26,7 +26,6 @@ interface ChatPanelProps {
 }
 
 const AVAILABLE_MODELS = [
-  { id: 'llama-3.3-70b-versatile', name: 'Llama 3.3 70B (Fast & Smart)', provider: 'groq' as const },
   { id: 'llama-3.1-8b-instant', name: 'Llama 3.1 8B (Ultra Fast)', provider: 'groq' as const },
   { id: 'mixtral-8x7b-32768', name: 'Mixtral 8x7B (MoE)', provider: 'groq' as const },
   { id: 'gemma2-9b-it', name: 'Gemma 2 9B (Google)', provider: 'groq' as const },
